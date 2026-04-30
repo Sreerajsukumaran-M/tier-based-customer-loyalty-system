@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 {
     'name': 'tier_based_loyalty_system',
     'version': '1.0',

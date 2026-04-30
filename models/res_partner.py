@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models, api,Command
+from odoo import fields, models, api
 
 
 class ResPartner(models.Model):
@@ -23,24 +23,22 @@ class ResPartner(models.Model):
        if sale_order_count == 0:
            self.write({ 'loyalty_discount': '0'})
        elif sale_order_count == 1:
-           self.write({'customer_tier':'bronze','loyalty_discount':'10'})
+           self.write({'customer_tier':'bronze'})
        elif sale_order_count == 2:
-           self.write({'customer_tier':'silver','loyalty_discount':'20'})
+           self.write({'customer_tier':'silver'})
        else:
-           self.write({'customer_tier':'gold','loyalty_discount':'50'})
+           self.write({'customer_tier':'gold'})
 
     @api.depends('customer_tier')
     def _compute_loyalty_discount(self):
+        for record in self:
+            if record.customer_tier == 'bronze':
+                record.loyalty_discount =10
 
-        if self.customer_tier == 'bronze':
-            self.write({'loyalty_discount': '10'})
+            elif record.customer_tier == 'silver':
+                record.loyalty_discount = 20
 
-        elif self.customer_tier == 'silver':
-            self.write({'loyalty_discount': '20'})
-
-        elif self.customer_tier == 'gold':
-            self.write({'loyalty_discount': '50'})
-
-        else:
-            self.write({'loyalty_discount': '0'})
-
+            elif record.customer_tier == 'gold':
+                record.loyalty_discount =50
+            else:
+                record.loyalty_discount = 0

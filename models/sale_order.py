@@ -1,4 +1,6 @@
-from odoo import api, fields, models
+# -*- coding: utf-8 -*-
+
+from odoo import  models
 
 
 class SaleOrder(models.Model):
@@ -8,8 +10,5 @@ class SaleOrder(models.Model):
         discount = self.partner_id.loyalty_discount
         print(discount)
 
-        draft_count = self.env['sale.order.line'].search(
-            [('order_id.partner_id', '=', self.partner_id), ('order_id.state', '=', 'draft')])
-
-        for i in draft_count:
-            i.write({'discount': discount})
+        for rec in self.order_line:
+            rec.write({'discount': discount})
