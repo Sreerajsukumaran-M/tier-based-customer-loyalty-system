@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+        <record id="res_partner_form_inherit_loyalty_tier" model="ir.ui.view">
+            <field name="name">res.partner.inherit.loyalty.tier</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="customer_tier"/>
+                </xpath>
+
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="loyalty_discount" readonly="1"/>
+                </xpath>
+                <xpath expr="//field[@name='customer_tier']" position="after">
+                     <button name="action_update_tier" type="object" string="Update tier" class="btn-primary"/>
+                </xpath>
+            </field>
+        </record>
+</odoo>
